@@ -15,6 +15,7 @@ import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Path
+import retrofit2.http.Query
 
 interface ApiService {
     @POST("/auth/dj-rest-auth/registration/")
@@ -26,8 +27,8 @@ interface ApiService {
     @POST("/auth/token/refresh/")
     suspend fun refreshToken(@Body refreshData: Map<String, String>): Response<TokenResponse>
 
-    @GET("/route/poi")
-    suspend fun getAllPOIs(): Response<AllPOIsDTO>
+    @GET("/route/poi/search")
+    suspend fun searchPOIs(@Query("q") query: String): Response<AllPOIsDTO>
 
 
     @POST("/route/generate")

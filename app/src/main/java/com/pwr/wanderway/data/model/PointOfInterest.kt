@@ -6,4 +6,7 @@ data class PointOfInterest(
     val description: String,
     val latitude: Double,
     val longitude: Double,
+    val attributions: List<PlaceAttribution>? = null,
 )
+
+data class PlaceAttribution(val provider: String, val providerUri: String?)

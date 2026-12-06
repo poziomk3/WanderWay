@@ -61,6 +61,9 @@
     <string name="add_location_screen_button">Add it!</string>
     <string name="add_location_screen_description">Type in the name of the attraction \nor find a place on the map</string>
     <string name="add_location_search_placeholder">Search…</string>
+    <string name="add_location_search_button">Search</string>
+    <string name="add_location_search_empty">No places found. Try a name and a city.</string>
+    <string name="add_location_search_failed">Could not search for places. Try again.</string>
 
     <!--build your route screen-->
     <string name="build_your_route_screen_change_your_personal_preferences">Change your personal preferences</string>

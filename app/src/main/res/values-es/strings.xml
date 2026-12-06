@@ -42,6 +42,7 @@
     <!-- preferences screen -->
     <string name="preferences_screen_button_1">Ir a opciones avanzadas</string>
     <string name="preferences_screen_button_2">Guardar</string>
+    <string name="preferences_screen_save_failed">No se pudieron guardar las preferencias. Inténtalo de nuevo.</string>
 
     <!-- route display screen -->
     <string name="route_display_screen_restart">Crear de nuevo</string>
@@ -63,6 +64,9 @@
     <string name="add_location_screen_button">¡Agrégalo!</string>
     <string name="add_location_screen_description">Escribe el nombre de la atracción \no encuentra un lugar en el mapa</string>
     <string name="add_location_search_placeholder">Buscar…</string>
+    <string name="add_location_search_button">Buscar</string>
+    <string name="add_location_search_empty">No se encontraron lugares. Prueba con un nombre y una ciudad.</string>
+    <string name="add_location_search_failed">No se pudo realizar la búsqueda de lugares. Inténtalo de nuevo.</string>
 
     <!-- build your route screen -->
     <string name="build_your_route_screen_change_your_personal_preferences">Cambia tus preferencias personales</string>

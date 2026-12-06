@@ -24,21 +24,12 @@ class RouteViewModel @Inject constructor(
     private val _loading = MutableStateFlow(false)
     val loading: StateFlow<Boolean> get() = _loading
 
-    suspend fun loadSuggestedPOIs(): List<PointOfInterest>? {
-        _loading.value = true
-        return try {
-            routeRepository.getRoutePOIs()
-        } catch (exception: Exception) {
-            println("Error fetching suggested POIs: ${exception.message}")
-            null
-        } finally {
-            _loading.value = false
-        }
-    }
+    suspend fun searchPOIs(query: String): List<PointOfInterest> = routeRepository.searchPOIs(query)
 
     fun addPointOfInterest(pointOfInterest: PointOfInterest) {
         _collectedPointsOfInterest.update { currentPoints ->
-            currentPoints + pointOfInterest
+            if (currentPoints.any { it.id == pointOfInterest.id }) currentPoints
+            else currentPoints + pointOfInterest
         }
     }
 

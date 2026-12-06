@@ -1,37 +1,31 @@
 package com.pwr.wanderway.data.repository
 
-import com.pwr.wanderway.data.local.RoutePreferencesManager
 import com.pwr.wanderway.data.model.PointOfInterest
 import com.pwr.wanderway.data.model.api.route.RouteGenerateRequest
 import com.pwr.wanderway.network.ApiService
+import kotlinx.coroutines.flow.first
+import retrofit2.HttpException
 import java.io.InputStream
 import javax.inject.Inject
 
 class RouteRepository @Inject constructor(
     private val apiService: ApiService,
-    private val routePreferencesManager: RoutePreferencesManager
+    private val routePreferencesRepository: RoutePreferencesRepository
 ) {
 
 
-    suspend fun getRoutePOIs(): List<PointOfInterest> {
-        val response = apiService.getAllPOIs()
-        return if (response.isSuccessful) { // Explicitly return the result
-            response.body()?.pois?.map {
-                PointOfInterest(
-                    id = it.id,
-                    name = it.name,
-                    description = it.description,
-                    latitude = it.latitude,
-                    longitude = it.longitude
-                )
-            }.orEmpty()
+    suspend fun searchPOIs(query: String): List<PointOfInterest> {
+        val response = apiService.searchPOIs(query)
+        return if (response.isSuccessful) {
+            response.body()?.pois.orEmpty()
         } else {
-            throw Exception("Failed to fetch POIs: ${response.errorBody()?.string()}")
+            throw HttpException(response)
         }
     }
 
     suspend fun generateRoutes(poisArg: List<PointOfInterest>): List<Int> {
-        val preferences = "preferences"
+        val preferences = routePreferencesRepository.getAllActivePreferences().first()
+            .entries.associate { (category, option) -> category.label to option.label }
         val pois = poisArg.map { it.id }
 
         val response = apiService.generateRoute(RouteGenerateRequest(pois, preferences))

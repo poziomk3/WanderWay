@@ -41,6 +41,7 @@
     <!-- preferences screen -->
     <string name="preferences_screen_button_1">Zu den erweiterten Optionen</string>
     <string name="preferences_screen_button_2">Speichern</string>
+    <string name="preferences_screen_save_failed">Die Einstellungen konnten nicht gespeichert werden. Versuche es erneut.</string>
 
     <!-- route display screen -->
     <string name="route_display_screen_restart">Erneut erstellen</string>
@@ -62,6 +63,9 @@
     <string name="add_location_screen_button">Hinzufügen!</string>
     <string name="add_location_screen_description">Geben Sie den Namen der Attraktion ein \noder suchen Sie einen Ort auf der Karte</string>
     <string name="add_location_search_placeholder">Suchen…</string>
+    <string name="add_location_search_button">Suchen</string>
+    <string name="add_location_search_empty">Keine Orte gefunden. Gib einen Namen und eine Stadt ein.</string>
+    <string name="add_location_search_failed">Die Ortssuche ist fehlgeschlagen. Versuche es erneut.</string>
 
     <!-- build your route screen -->
     <string name="build_your_route_screen_change_your_personal_preferences">Ändere deine persönlichen Vorlieben</string>

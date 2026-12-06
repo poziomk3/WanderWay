@@ -23,6 +23,7 @@ import com.pwr.wanderway.presentation.commons.RowSelector
 import com.pwr.wanderway.presentation.commons.RowSelectorConfig
 import com.pwr.wanderway.presentation.commons.WideButton
 import com.pwr.wanderway.presentation.routeCore.composable.DestInfo
+import com.pwr.wanderway.presentation.routeCore.composable.GoogleMapsAttribution
 import com.pwr.wanderway.ui.theme.AppTheme
 import com.pwr.wanderway.utils.mappers.mapPoiToRowSelector
 
@@ -82,6 +83,11 @@ fun BuildYourRouteScreen(
                 stringResource(R.string.build_your_route_screen_add_destinations_first)
             },
             contents = {
+                if (collectedPointsOfInterest.isNotEmpty()) {
+                    GoogleMapsAttribution(
+                        sources = collectedPointsOfInterest.flatMap { it.attributions.orEmpty() }
+                    )
+                }
                 LazyColumn(
                 ) {
                     items(collectedPointsOfInterest) { config ->

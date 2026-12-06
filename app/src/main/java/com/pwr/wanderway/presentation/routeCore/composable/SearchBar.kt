@@ -1,137 +1,107 @@
 package com.pwr.wanderway.presentation.routeCore.composable
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.DockedSearchBar
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
+import androidx.compose.material3.Button
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SearchBarDefaults
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.traversalIndex
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.pwr.wanderway.R
+import com.pwr.wanderway.data.model.PointOfInterest
 
-
-data class SearchBarItem(val id: String, val name: String, val additionalInfo: String?)
-
-
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SearchBar(
-    suggestions: List<SearchBarItem>,
-    onSearch: (String) -> Unit,
-    query: String
+    query: String,
+    onQueryChange: (String) -> Unit,
+    onSearch: () -> Unit,
+    results: List<PointOfInterest>,
+    onSelect: (PointOfInterest) -> Unit,
+    expanded: Boolean,
+    searching: Boolean,
+    failed: Boolean
 ) {
-    val textFieldState = rememberTextFieldState()
-    var expanded by rememberSaveable { mutableStateOf(false) }
-
-    LaunchedEffect(query) {
-        if (textFieldState.text != query) {
-            textFieldState.setTextAndPlaceCursorAtEnd(query)
+    val focus = LocalFocusManager.current
+    val canSearch = !searching && query.trim().length >= 2
+    val submit = {
+        if (canSearch) {
+            focus.clearFocus()
+            onSearch()
         }
     }
-
-
-    var filteredSuggestions by rememberSaveable { mutableStateOf(suggestions) }
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 8.dp)
-            .height(250.dp)
-            .testTag("SearchBarRoot")
-    ) {
-        DockedSearchBar(
-            modifier =
-            Modifier
-                .align(Alignment.TopCenter)
-                .padding(top = 8.dp)
-                .semantics {
-                    traversalIndex = 0f
-                },
-            shadowElevation = 8.dp,
-            shape = MaterialTheme.shapes.medium,
-            inputField = {
-                SearchBarDefaults.InputField(
-                    state = textFieldState,
-                    onSearch = { expanded = false },
-                    expanded = expanded,
-                    onExpandedChange = { expanded = it },
-                    placeholder = { Text(stringResource(R.string.add_location_search_placeholder)) },
-                    leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-                    modifier = Modifier.testTag("SearchInput")
-                )
-            },
-
-            expanded = expanded,
-            onExpandedChange = { expanded = it },
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            filteredSuggestions =
-                suggestions.filter { suggestion ->
-                    suggestion.name.contains(textFieldState.text, ignoreCase = true)
-                }
+            OutlinedTextField(
+                value = query,
+                onValueChange = onQueryChange,
+                label = { Text(stringResource(R.string.add_location_search_placeholder)) },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(onSearch = { submit() }),
+                modifier = Modifier.weight(1f).testTag("SearchInput")
+            )
+            Button(onClick = submit, enabled = canSearch, modifier = Modifier.testTag("SearchSubmit")) {
+                Text(stringResource(R.string.add_location_search_button))
+            }
+        }
 
-            val limitedSuggestions = filteredSuggestions
-
-
-            Column(
-                modifier = Modifier
-                    .verticalScroll(rememberScrollState())
-                    .padding(4.dp)
-                    .testTag("SuggestionsContainer")
+        if (expanded) {
+            Surface(
+                modifier = Modifier.fillMaxWidth().testTag("SuggestionsContainer"),
+                shape = MaterialTheme.shapes.medium,
+                shadowElevation = 4.dp
             ) {
-                limitedSuggestions.forEach { suggestion ->
-                    ListItem(
-                        headlineContent = { Text(suggestion.name) },
-
-                        supportingContent = {
-                            Text(
-                                suggestion.additionalInfo ?: "", maxLines = 2,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        },
-                        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier =
-                        Modifier
-                            .clickable {
-                                expanded = false
-                                textFieldState.setTextAndPlaceCursorAtEnd(suggestion.name)
-                                onSearch(suggestion.id)
-                            }
-                            .fillMaxWidth()
-                            .testTag("SuggestionItem-${suggestion.id}")
+                when {
+                    searching -> LinearProgressIndicator(Modifier.fillMaxWidth())
+                    failed -> Text(
+                        stringResource(R.string.add_location_search_failed),
+                        Modifier.padding(16.dp)
                     )
+                    results.isEmpty() -> Text(
+                        stringResource(R.string.add_location_search_empty),
+                        Modifier.padding(16.dp)
+                    )
+                    else -> Column {
+                        Column(Modifier.heightIn(max = 280.dp).verticalScroll(rememberScrollState())) {
+                            results.forEach { place ->
+                                ListItem(
+                                    headlineContent = { Text(place.name) },
+                                    supportingContent = { Text(place.description) },
+                                    modifier = Modifier
+                                        .clickable { onSelect(place) }
+                                        .testTag("SuggestionItem-${place.id}")
+                                )
+                            }
+                        }
+                        GoogleMapsAttribution(
+                            Modifier.align(Alignment.End).padding(8.dp),
+                            sources = results.flatMap { it.attributions.orEmpty() }
+                        )
+                    }
                 }
             }
         }
     }
 }
-
-
-
-

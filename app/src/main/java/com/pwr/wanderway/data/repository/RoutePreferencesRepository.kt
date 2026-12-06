@@ -21,8 +21,10 @@ class RoutePreferencesRepository @Inject constructor(
         }
     }
 
-    suspend fun savePreference(category: RoutePreferenceCategory, selectedOption: RoutePreferenceOption) {
-        routePreferencesManager.savePreference(category.label, selectedOption.label)
+    suspend fun savePreferences(preferences: Map<RoutePreferenceCategory, RoutePreferenceOption>) {
+        routePreferencesManager.savePreferences(
+            preferences.entries.associate { (category, option) -> category.label to option.label }
+        )
     }
 
     fun getDefaultOptionForCategory(category: RoutePreferenceCategory): RoutePreferenceOption {

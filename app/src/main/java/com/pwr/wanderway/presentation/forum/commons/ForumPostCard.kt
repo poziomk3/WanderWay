@@ -46,7 +46,7 @@ fun ForumPostCard(
                     ImgUrl.getPOIImg(poiId)
                 ),
                 contentDescription = "Route Image",
-                contentScale = ContentScale.Crop,
+                contentScale = ContentScale.Fit,
                 modifier = Modifier
                     .height(200.dp)
                     .fillMaxWidth()

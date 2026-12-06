@@ -44,16 +44,14 @@ class RoutePreferencesRepositoryTest {
         }
 
     @Test
-    fun `savePreference saves the correct preference for all categories`() =
+    fun `savePreferences saves all category labels together`() =
         runTest(testDispatcher) {
-            preferenceConfigurations.forEach { config ->
-                val category = config.category
-                val selectedOption = config.options[0]
-
-                routePreferencesRepository.savePreference(category, selectedOption)
-
-                verify(routePreferencesManager).savePreference(category.label, selectedOption.label)
+            val preferences = preferenceConfigurations.associate { it.category to it.options[0] }
+            val labels = preferences.entries.associate { (category, option) ->
+                category.label to option.label
             }
+            routePreferencesRepository.savePreferences(preferences)
+            verify(routePreferencesManager).savePreferences(labels)
             verifyNoMoreInteractions(routePreferencesManager)
         }
 

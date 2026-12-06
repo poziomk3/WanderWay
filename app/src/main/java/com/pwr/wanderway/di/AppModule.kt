@@ -58,9 +58,9 @@ object AppModule {
     @Singleton
     fun provideRouteRepository(
         apiService: ApiService,
-        routePreferencesManager: RoutePreferencesManager
+        routePreferencesRepository: RoutePreferencesRepository
     ): RouteRepository {
-        return RouteRepository(apiService, routePreferencesManager)
+        return RouteRepository(apiService, routePreferencesRepository)
     }
 
     @Provides

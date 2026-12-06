@@ -49,13 +49,8 @@ class RoutePreferencesViewModel @Inject constructor(
     }
 
 
-    fun savePreference(category: RoutePreferenceCategory, option: RoutePreferenceOption) {
-        viewModelScope.launch {
-            withContext(Dispatchers.IO) {
-                repository.savePreference(category, option)
-            }
-            loadPreferences()
-        }
+    suspend fun savePreferences(preferences: Map<RoutePreferenceCategory, RoutePreferenceOption>) {
+        repository.savePreferences(preferences)
     }
 
     fun resetPreferences() {

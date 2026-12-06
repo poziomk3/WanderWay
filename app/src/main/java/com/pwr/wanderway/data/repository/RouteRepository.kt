@@ -1,15 +1,15 @@
 package com.pwr.wanderway.data.repository
 
-import com.pwr.wanderway.data.local.RoutePreferencesManager
 import com.pwr.wanderway.data.model.PointOfInterest
 import com.pwr.wanderway.data.model.api.route.RouteGenerateRequest
 import com.pwr.wanderway.network.ApiService
+import kotlinx.coroutines.flow.first
 import java.io.InputStream
 import javax.inject.Inject
 
 class RouteRepository @Inject constructor(
     private val apiService: ApiService,
-    private val routePreferencesManager: RoutePreferencesManager
+    private val routePreferencesRepository: RoutePreferencesRepository
 ) {
 
 
@@ -31,7 +31,8 @@ class RouteRepository @Inject constructor(
     }
 
     suspend fun generateRoutes(poisArg: List<PointOfInterest>): List<Int> {
-        val preferences = "preferences"
+        val preferences = routePreferencesRepository.getAllActivePreferences().first()
+            .entries.associate { (category, option) -> category.label to option.label }
         val pois = poisArg.map { it.id }
 
         val response = apiService.generateRoute(RouteGenerateRequest(pois, preferences))

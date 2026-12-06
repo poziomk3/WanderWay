@@ -11,11 +11,11 @@ val Context.userPreferencesDataStore by preferencesDataStore(name = "route_prefe
 
 class RoutePreferencesManager(private val context: Context) {
 
-    // Save a preference using its backend name
-    suspend fun savePreference(key: String, value: String) {
-        val preferenceKey = stringPreferencesKey(key)
+    suspend fun savePreferences(values: Map<String, String>) {
         context.userPreferencesDataStore.edit { preferences ->
-            preferences[preferenceKey] = value
+            values.forEach { (key, value) ->
+                preferences[stringPreferencesKey(key)] = value
+            }
         }
     }
 

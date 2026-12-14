@@ -20,6 +20,8 @@ class ForumViewModel @Inject constructor(
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> get() = _isLoading
 
+    suspend fun getPoiImage(poiId: Int) = forumRepository.getPoiImage(poiId)
+
     fun addPost(routeId: Int, title: String, post: String, rating: Int) {
         val newPost = CreatedPost(title, post, rating)
 

@@ -2,7 +2,7 @@ package com.pwr.wanderway.presentation.forum.commons
 
 import android.os.Build
 import androidx.annotation.RequiresApi
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,26 +13,35 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import coil.compose.rememberAsyncImagePainter
+import coil.compose.AsyncImage
+import com.pwr.wanderway.data.model.api.forum.ForumPoiImage
 import com.pwr.wanderway.data.model.api.forum.PublicPost
-import com.pwr.wanderway.network.ImgUrl
+import com.pwr.wanderway.presentation.routeCore.composable.GoogleMapsAttribution
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun ForumPostCard(
-    post: PublicPost, onClick: () -> Unit
+    post: PublicPost,
+    loadImage: suspend (Int) -> ForumPoiImage?,
+    onClick: () -> Unit
 ) {
-
-    val (title, body, rating, id, routeId, author, date, poiId) = post
+    val (_, _, rating, _, _, author, date, poiId) = post
+    val photo by produceState<ForumPoiImage?>(null, poiId) {
+        value = null
+        value = loadImage(poiId)
+    }
     ElevatedCard(elevation = CardDefaults.cardElevation(
         defaultElevation = 20.dp
     ), modifier = Modifier
@@ -41,15 +50,14 @@ fun ForumPostCard(
         Column(
             modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Image(
-                painter = rememberAsyncImagePainter(
-                    ImgUrl.getPOIImg(poiId)
-                ),
+            AsyncImage(
+                model = photo?.bytes,
                 contentDescription = "Route Image",
-                contentScale = ContentScale.Fit,
+                contentScale = if (photo?.isMapPreview == true) ContentScale.Fit else ContentScale.Crop,
                 modifier = Modifier
                     .height(200.dp)
                     .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surfaceVariant)
             )
             Column(
                 modifier = Modifier
@@ -58,6 +66,12 @@ fun ForumPostCard(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
+                photo?.attributions?.let { authors ->
+                    GoogleMapsAttribution(
+                        modifier = Modifier.align(Alignment.End),
+                        sources = authors
+                    )
+                }
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()

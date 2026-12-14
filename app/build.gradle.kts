@@ -1,3 +1,4 @@
+import java.net.URI
 import java.util.Properties
 
 val envProperties = Properties().apply {
@@ -8,7 +9,18 @@ val envProperties = Properties().apply {
 }
 
 
-val debugBackendUrl = envProperties["DEBUG_BACKEND_URL"]
+val debugBackendUrl = envProperties.getProperty("DEBUG_BACKEND_URL")
+    ?.trim()
+    ?.takeIf { it.isNotEmpty() }
+    ?.trimEnd('/')
+    ?: "http://127.0.0.1:8000"
+val backendUri = runCatching { URI(debugBackendUrl) }.getOrNull()
+require(
+    backendUri != null && backendUri.scheme in listOf("http", "https") &&
+        backendUri.host != null && backendUri.rawQuery == null && backendUri.rawFragment == null
+) {
+    "DEBUG_BACKEND_URL in env.properties must be an HTTP(S) base URL, such as http://127.0.0.1:8000."
+}
 val debugGoogleApiKey = envProperties["DEBUG_GOOGLE_API_KEY"]
 
 plugins {

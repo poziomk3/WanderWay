@@ -20,7 +20,7 @@ object ApiClient {
             .build()
 
         return Retrofit.Builder()
-            .baseUrl(BuildConfig.BACKEND_URL)
+            .baseUrl(BuildConfig.BACKEND_URL + "/")
             .client(client)
             .addConverterFactory(GsonConverterFactory.create())
             .build()

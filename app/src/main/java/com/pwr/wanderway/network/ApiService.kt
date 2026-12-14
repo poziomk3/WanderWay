@@ -41,6 +41,9 @@ interface ApiService {
     @GET("/forum/getPosts")
     suspend fun getForumPosts(): Response<AllPostsDTO>
 
+    @GET("/route/poi/{id}/img?attribution=separate")
+    suspend fun getForumPoiImage(@Path("id") poiId: Int): Response<ResponseBody>
+
     @GET("forum/post/{postId}")
     suspend fun getForumPostById(
         @Path("postId") postId: Int,

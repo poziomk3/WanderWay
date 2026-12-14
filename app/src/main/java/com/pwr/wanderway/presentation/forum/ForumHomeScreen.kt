@@ -41,9 +41,11 @@ fun ForumHomeScreen(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                items(posts) { post ->
+                items(posts, key = { it.id }) { post ->
                     ForumPostCard(
-                        post = post, onClick = { forumPostNav(post.id) }
+                        post = post,
+                        loadImage = forumViewModel::getPoiImage,
+                        onClick = { forumPostNav(post.id) }
                     )
                 }
             }

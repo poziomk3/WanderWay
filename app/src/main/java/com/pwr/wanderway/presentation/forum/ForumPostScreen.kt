@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
@@ -51,11 +53,12 @@ fun ForumPostScreen(
     if (isLoading) {
         Loader()
     } else if (post != null) {
-        val (title, body, rating, id, routeId, author, date, img_url) = post!!
+        val (title, body, rating, _, routeId, author, date, _, travelNotice) = post!!
 
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .verticalScroll(rememberScrollState())
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -93,12 +96,21 @@ fun ForumPostScreen(
                 Image(
                     painter = rememberAsyncImagePainter(
                         ImgUrl.getRouteImg(
-                            routeId, RouteImageType.ROADMAP
+                            routeId, RouteImageType.ROADMAP, separateNotice = travelNotice != null
                         )
                     ),
                     contentDescription = "Route Image",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize()
+                )
+            }
+
+            if (travelNotice != null) {
+                Text(
+                    text = travelNotice,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.fillMaxWidth()
                 )
             }
 

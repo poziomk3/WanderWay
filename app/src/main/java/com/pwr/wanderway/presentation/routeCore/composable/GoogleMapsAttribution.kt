@@ -5,12 +5,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
@@ -27,14 +26,17 @@ fun GoogleMapsAttribution(
     modifier: Modifier = Modifier,
     sources: List<PlaceAttribution> = emptyList()
 ) {
+    val logo = if (MaterialTheme.colorScheme.surface.luminance() < 0.3f) {
+        R.drawable.google_maps_attribution_light
+    } else {
+        R.drawable.google_maps_attribution
+    }
     Column(modifier, horizontalAlignment = Alignment.End) {
-        Surface(color = Color.White) {
-            Image(
-                painter = painterResource(R.drawable.google_maps_attribution),
-                contentDescription = "Google Maps",
-                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp).height(18.dp)
-            )
-        }
+        Image(
+            painter = painterResource(logo),
+            contentDescription = "Google Maps",
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp).height(18.dp)
+        )
         for ((provider, uri) in sources.distinct()) {
             Text(
                 text = buildAnnotatedString {

@@ -175,4 +175,14 @@
     <string name="top_bar_forum_post">Post Details</string>
     <string name="themes_system" >System</string>
 
+    <string name="forum_search_label">Search forum routes</string>
+    <string name="forum_search_button">Search</string>
+    <string name="forum_search_clear">Clear search</string>
+    <string name="forum_recent_routes">Recent routes</string>
+    <string name="forum_search_results">Search results</string>
+    <string name="forum_search_failed">Could not search the forum.</string>
+    <string name="forum_search_retry">Try again</string>
+    <string name="forum_search_empty">No matching routes.</string>
+    <string name="forum_recent_empty">No forum routes yet.</string>
+    <string name="forum_search_load_more">Load more</string>
 </resources>

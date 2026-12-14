@@ -157,4 +157,14 @@
     <string name="themes_system">Система</string>
 
 
+    <string name="forum_search_label">Пошук маршрутів на форумі</string>
+    <string name="forum_search_button">Шукати</string>
+    <string name="forum_search_clear">Очистити пошук</string>
+    <string name="forum_recent_routes">Останні маршрути</string>
+    <string name="forum_search_results">Результати пошуку</string>
+    <string name="forum_search_failed">Не вдалося виконати пошук на форумі.</string>
+    <string name="forum_search_retry">Спробувати ще раз</string>
+    <string name="forum_search_empty">Відповідних маршрутів не знайдено.</string>
+    <string name="forum_recent_empty">На форумі ще немає маршрутів.</string>
+    <string name="forum_search_load_more">Завантажити ще</string>
 </resources>

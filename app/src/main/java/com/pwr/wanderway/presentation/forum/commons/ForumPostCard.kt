@@ -36,7 +36,7 @@ fun ForumPostCard(
     loadImage: suspend (Int) -> PoiImage?,
     onClick: () -> Unit
 ) {
-    val (_, _, rating, _, _, author, date, poiId) = post
+    val (title, body, rating, _, _, author, date, poiId) = post
     val photo by produceState<PoiImage?>(null, poiId) {
         value = null
         value = loadImage(poiId)
@@ -65,6 +65,14 @@ fun ForumPostCard(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
+                Text(title, Modifier.fillMaxWidth(), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    body,
+                    Modifier.fillMaxWidth(),
+                    style = MaterialTheme.typography.bodyMedium,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()

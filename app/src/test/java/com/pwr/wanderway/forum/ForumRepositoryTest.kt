@@ -2,6 +2,7 @@ package com.pwr.wanderway.forum
 
 import com.pwr.wanderway.data.model.api.forum.AllPostsDTO
 import com.pwr.wanderway.data.model.api.forum.CreatedPost
+import com.pwr.wanderway.data.model.api.forum.ForumSearchDTO
 import com.pwr.wanderway.data.model.api.forum.PublicPost
 import com.pwr.wanderway.data.repository.ForumRepository
 import com.pwr.wanderway.dateFormat
@@ -28,6 +29,15 @@ class ForumRepositoryTest {
     fun setUp() {
         apiService = mock()
         forumRepository = ForumRepository(apiService)
+    }
+
+    @Test
+    fun `searchPosts returns the requested page and continuation flag`() = runTest {
+        val page = ForumSearchDTO(mockPostsDTO().posts, hasMore = true)
+        whenever(apiService.searchForumPosts("riverside", 2)).thenReturn(Response.success(page))
+
+        assertEquals(page, forumRepository.searchPosts("riverside", 2))
+        verify(apiService).searchForumPosts("riverside", 2)
     }
 
     private fun mockPostsDTO(): AllPostsDTO {

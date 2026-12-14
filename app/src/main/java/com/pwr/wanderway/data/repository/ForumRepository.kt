@@ -1,8 +1,10 @@
 package com.pwr.wanderway.data.repository
 
 import com.pwr.wanderway.data.model.api.forum.CreatedPost
+import com.pwr.wanderway.data.model.api.forum.ForumSearchDTO
 import com.pwr.wanderway.data.model.api.forum.PublicPost
 import com.pwr.wanderway.network.ApiService
+import retrofit2.HttpException
 import javax.inject.Inject
 
 class ForumRepository @Inject constructor(
@@ -15,6 +17,12 @@ class ForumRepository @Inject constructor(
         } else {
             throw Exception("Failed to fetch posts: ${response.errorBody()?.string()}")
         }
+    }
+
+    suspend fun searchPosts(query: String, page: Int): ForumSearchDTO {
+        val response = apiService.searchForumPosts(query, page)
+        if (!response.isSuccessful) throw HttpException(response)
+        return checkNotNull(response.body())
     }
 
     suspend fun getPostById(postId: Int): PublicPost? {

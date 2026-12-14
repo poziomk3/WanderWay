@@ -176,4 +176,14 @@
     <string name="top_bar_forum_post">Detalles del Post</string>
     <string name="themes_system">Sistema</string>
 
+    <string name="forum_search_label">Buscar rutas en el foro</string>
+    <string name="forum_search_button">Buscar</string>
+    <string name="forum_search_clear">Borrar búsqueda</string>
+    <string name="forum_recent_routes">Rutas recientes</string>
+    <string name="forum_search_results">Resultados de búsqueda</string>
+    <string name="forum_search_failed">No se pudo buscar en el foro.</string>
+    <string name="forum_search_retry">Volver a intentar</string>
+    <string name="forum_search_empty">No se encontraron rutas que coincidan.</string>
+    <string name="forum_recent_empty">Aún no hay rutas en el foro.</string>
+    <string name="forum_search_load_more">Cargar más</string>
 </resources>

@@ -128,4 +128,14 @@
     <string name="top_bar_forum_post">Szczegóły Postu</string>
     <string name="themes_system">System</string>
 
+    <string name="forum_search_label">Szukaj tras na forum</string>
+    <string name="forum_search_button">Szukaj</string>
+    <string name="forum_search_clear">Wyczyść wyszukiwanie</string>
+    <string name="forum_recent_routes">Najnowsze trasy</string>
+    <string name="forum_search_results">Wyniki wyszukiwania</string>
+    <string name="forum_search_failed">Nie udało się przeszukać forum.</string>
+    <string name="forum_search_retry">Spróbuj ponownie</string>
+    <string name="forum_search_empty">Nie znaleziono pasujących tras.</string>
+    <string name="forum_recent_empty">Nie ma jeszcze tras na forum.</string>
+    <string name="forum_search_load_more">Załaduj więcej</string>
 </resources>

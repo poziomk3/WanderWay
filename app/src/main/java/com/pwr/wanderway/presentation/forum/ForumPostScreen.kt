@@ -35,6 +35,7 @@ import com.pwr.wanderway.network.RouteImageType
 import com.pwr.wanderway.presentation.commons.ButtonColor
 import com.pwr.wanderway.presentation.commons.Loader
 import com.pwr.wanderway.presentation.commons.WideButton
+import com.pwr.wanderway.presentation.forum.commons.PoiPhotoGallery
 import com.pwr.wanderway.presentation.forum.commons.StarRatingBar
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -53,7 +54,7 @@ fun ForumPostScreen(
     if (isLoading) {
         Loader()
     } else if (post != null) {
-        val (title, body, rating, _, routeId, author, date, _, travelNotice) = post!!
+        val (title, body, rating, _, routeId, author, date, _, travelNotice, poiIds) = post!!
 
         Column(
             modifier = Modifier
@@ -121,6 +122,10 @@ fun ForumPostScreen(
                 textAlign = TextAlign.Start,
                 modifier = Modifier.fillMaxWidth()
             )
+
+            if (!poiIds.isNullOrEmpty()) {
+                PoiPhotoGallery(poiIds, forumViewModel::getPoiImage)
+            }
 
             // Rating Section
             StarRatingBar(rating = rating, onRatingChanged = {})

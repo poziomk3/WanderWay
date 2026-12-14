@@ -24,7 +24,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import com.pwr.wanderway.data.model.api.forum.ForumPoiImage
+import com.pwr.wanderway.data.model.PoiImage
 import com.pwr.wanderway.data.model.api.forum.PublicPost
 import com.pwr.wanderway.presentation.routeCore.composable.GoogleMapsAttribution
 import java.time.ZoneId
@@ -34,11 +34,11 @@ import java.time.format.DateTimeFormatter
 @Composable
 fun ForumPostCard(
     post: PublicPost,
-    loadImage: suspend (Int) -> ForumPoiImage?,
+    loadImage: suspend (Int) -> PoiImage?,
     onClick: () -> Unit
 ) {
     val (_, _, rating, _, _, author, date, poiId) = post
-    val photo by produceState<ForumPoiImage?>(null, poiId) {
+    val photo by produceState<PoiImage?>(null, poiId) {
         value = null
         value = loadImage(poiId)
     }

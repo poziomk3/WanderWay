@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.pwr.wanderway.data.model.api.forum.CreatedPost
 import com.pwr.wanderway.data.model.api.forum.PublicPost
 import com.pwr.wanderway.data.repository.ForumRepository
+import com.pwr.wanderway.data.repository.PoiImageRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -13,14 +14,15 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ForumViewModel @Inject constructor(
-    private val forumRepository: ForumRepository
+    private val forumRepository: ForumRepository,
+    private val poiImageRepository: PoiImageRepository
 ) : ViewModel() {
 
 
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> get() = _isLoading
 
-    suspend fun getPoiImage(poiId: Int) = forumRepository.getPoiImage(poiId)
+    suspend fun getPoiImage(poiId: Int) = poiImageRepository.getPoiImage(poiId)
 
     fun addPost(routeId: Int, title: String, post: String, rating: Int) {
         val newPost = CreatedPost(title, post, rating)

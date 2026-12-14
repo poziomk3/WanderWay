@@ -1,6 +1,5 @@
 package com.pwr.wanderway.forum
 
-import com.pwr.wanderway.data.model.PlaceAttribution
 import com.pwr.wanderway.data.model.api.forum.AllPostsDTO
 import com.pwr.wanderway.data.model.api.forum.CreatedPost
 import com.pwr.wanderway.data.model.api.forum.PublicPost
@@ -8,9 +7,7 @@ import com.pwr.wanderway.data.repository.ForumRepository
 import com.pwr.wanderway.dateFormat
 import com.pwr.wanderway.network.ApiService
 import kotlinx.coroutines.test.runTest
-import okhttp3.Headers
 import okhttp3.ResponseBody
-import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Before
 import org.junit.Test
 import org.mockito.Mockito.mock
@@ -18,11 +15,8 @@ import org.mockito.Mockito.verify
 import org.mockito.kotlin.whenever
 import retrofit2.Response
 import java.util.Date
-import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
-import kotlin.test.assertFalse
-import kotlin.test.assertNotNull
 
 
 class ForumRepositoryTest {
@@ -34,22 +28,6 @@ class ForumRepositoryTest {
     fun setUp() {
         apiService = mock()
         forumRepository = ForumRepository(apiService)
-    }
-
-    @Test
-    fun `getPoiImage reads attribution alongside the photo bytes`() = runTest {
-        val bytes = byteArrayOf(1, 2, 3)
-        val author = PlaceAttribution("Michał", "https://maps.google.com/example")
-        val headers = Headers.Builder().add(
-            "X-POI-Photo-Attribution",
-            """[{"provider":"Micha\u0142","providerUri":"https://maps.google.com/example"}]"""
-        ).build()
-        whenever(apiService.getForumPoiImage(17)).thenReturn(Response.success(bytes.toResponseBody(), headers))
-
-        val photo = assertNotNull(forumRepository.getPoiImage(17))
-        assertContentEquals(bytes, photo.bytes)
-        assertEquals(listOf(author), photo.attributions)
-        assertFalse(photo.isMapPreview)
     }
 
     private fun mockPostsDTO(): AllPostsDTO {

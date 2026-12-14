@@ -1,37 +1,51 @@
 package com.pwr.wanderway.presentation.routeCore
 
+import android.graphics.BitmapFactory
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.google.android.gms.maps.model.CameraPosition
 import com.google.android.gms.maps.model.LatLng
 import com.google.maps.android.compose.GoogleMap
 import com.google.maps.android.compose.Marker
+import com.google.maps.android.compose.MarkerComposable
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
 import com.pwr.wanderway.R
+import com.pwr.wanderway.data.model.PlaceAttribution
 import com.pwr.wanderway.data.model.PointOfInterest
 import com.pwr.wanderway.presentation.commons.ButtonColor
 import com.pwr.wanderway.presentation.commons.WideButton
+import com.pwr.wanderway.presentation.routeCore.composable.GoogleMapsAttribution
 import com.pwr.wanderway.presentation.routeCore.composable.SearchBar
 import java.io.IOException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import retrofit2.HttpException
 
 @Composable
@@ -95,6 +109,18 @@ fun LocationAdditionScreen(
         if (poi == null) {
             Spacer(Modifier.weight(1f))
         } else {
+            val photo by produceState<Pair<ImageBitmap, List<PlaceAttribution>>?>(null, poi.id) {
+                value = null
+                val image = routeViewModel.getPoiImage(poi.id) ?: return@produceState
+                if (image.isMapPreview) return@produceState
+
+                val bitmap = withContext(Dispatchers.Default) {
+                    BitmapFactory.decodeByteArray(image.bytes, 0, image.bytes.size)?.asImageBitmap()
+                }
+                if (bitmap != null) {
+                    value = bitmap to image.attributions.orEmpty()
+                }
+            }
             val selectedPosition = LatLng(poi.latitude, poi.longitude)
             val camera = rememberCameraPositionState {
                 position = CameraPosition.fromLatLngZoom(selectedPosition, 17f)
@@ -103,9 +129,28 @@ fun LocationAdditionScreen(
                 modifier = Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(8.dp)),
                 cameraPositionState = camera
             ) {
-                val marker = remember(selectedPosition) { MarkerState(position = selectedPosition) }
-                Marker(state = marker)
+                val bitmap = photo?.first
+                val marker = remember(selectedPosition, bitmap != null) {
+                    MarkerState(position = selectedPosition)
+                }
+                if (bitmap == null) {
+                    Marker(state = marker)
+                } else {
+                    MarkerComposable(bitmap, state = marker, contentDescription = poi.name) {
+                        val shape = RoundedCornerShape(4.dp)
+                        Image(
+                            bitmap = bitmap,
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .size(width = 112.dp, height = 72.dp)
+                                .clip(shape)
+                                .border(2.dp, Color.White, shape)
+                        )
+                    }
+                }
             }
+            photo?.let { (_, authors) -> GoogleMapsAttribution(sources = authors) }
         }
 
         WideButton(

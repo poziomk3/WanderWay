@@ -123,6 +123,7 @@
     <string name="forum_addition_screen_post_content">Treść Postu</string>
     <string name="forum_addition_screen_rating">Twoja ocena!</string>
     <string name="forum_post_screen_route_button">Pokaż Trasę!</string>
+    <string name="forum_post_poi_photo">Obraz dla przystanku %1$d</string>
     <string name="top_bar_forum_post">Szczegóły Postu</string>
     <string name="themes_system">System</string>
 

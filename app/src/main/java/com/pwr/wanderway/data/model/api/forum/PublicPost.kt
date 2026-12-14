@@ -12,5 +12,6 @@ data class PublicPost(
     val author: String, //or other variable name for user nickname
     val created_at: Date,
     val random_poi_id: Int,
-    val route_travel_notice: String? = null
+    val route_travel_notice: String? = null,
+    val route_poi_ids: List<Int>? = null
 )

@@ -4,6 +4,7 @@ import android.content.Context
 import android.widget.Toast
 import androidx.lifecycle.ViewModel
 import com.pwr.wanderway.data.model.PointOfInterest
+import com.pwr.wanderway.data.repository.PoiImageRepository
 import com.pwr.wanderway.data.repository.RouteRepository
 import com.pwr.wanderway.utils.gpx.openGoogleMapsWithWaypoints
 import com.pwr.wanderway.utils.gpx.parseGpxFile
@@ -15,7 +16,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class RouteViewModel @Inject constructor(
-    private val routeRepository: RouteRepository
+    private val routeRepository: RouteRepository,
+    private val poiImageRepository: PoiImageRepository
 ) : ViewModel() {
 
     private val _collectedPointsOfInterest = MutableStateFlow<List<PointOfInterest>>(emptyList())
@@ -25,6 +27,8 @@ class RouteViewModel @Inject constructor(
     val loading: StateFlow<Boolean> get() = _loading
 
     suspend fun searchPOIs(query: String): List<PointOfInterest> = routeRepository.searchPOIs(query)
+
+    suspend fun getPoiImage(poiId: Int) = poiImageRepository.getPoiImage(poiId)
 
     fun addPointOfInterest(pointOfInterest: PointOfInterest) {
         _collectedPointsOfInterest.update { currentPoints ->

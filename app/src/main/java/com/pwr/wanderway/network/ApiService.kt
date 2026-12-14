@@ -5,6 +5,7 @@ import com.pwr.wanderway.data.model.RegisterRequest
 import com.pwr.wanderway.data.model.TokenResponse
 import com.pwr.wanderway.data.model.api.forum.AllPostsDTO
 import com.pwr.wanderway.data.model.api.forum.CreatedPost
+import com.pwr.wanderway.data.model.api.forum.ForumSearchDTO
 import com.pwr.wanderway.data.model.api.forum.PublicPost
 import com.pwr.wanderway.data.model.api.route.AllPOIsDTO
 import com.pwr.wanderway.data.model.api.route.RouteGenerateDTO
@@ -40,6 +41,12 @@ interface ApiService {
 
     @GET("/forum/getPosts")
     suspend fun getForumPosts(): Response<AllPostsDTO>
+
+    @GET("/forum/search/")
+    suspend fun searchForumPosts(@Query("q") query: String, @Query("page") page: Int): Response<ForumSearchDTO>
+
+    @GET("/route/poi/{id}/img?attribution=separate")
+    suspend fun getPoiImage(@Path("id") poiId: Int): Response<ResponseBody>
 
     @GET("forum/post/{postId}")
     suspend fun getForumPostById(

@@ -123,7 +123,28 @@
     <string name="forum_addition_screen_post_content">Treść Postu</string>
     <string name="forum_addition_screen_rating">Twoja ocena!</string>
     <string name="forum_post_screen_route_button">Pokaż Trasę!</string>
+    <string name="forum_post_poi_photo">Obraz dla przystanku %1$d</string>
+    <string name="image_attributions">autorzy zdjęć</string>
     <string name="top_bar_forum_post">Szczegóły Postu</string>
     <string name="themes_system">System</string>
 
+    <string name="forum_search_label">Szukaj tras na forum</string>
+    <string name="forum_search_button">Szukaj</string>
+    <string name="forum_search_clear">Wyczyść wyszukiwanie</string>
+    <string name="forum_recent_routes">Najnowsze trasy</string>
+    <string name="forum_search_results">Wyniki wyszukiwania</string>
+    <string name="forum_search_failed">Nie udało się przeszukać forum.</string>
+    <string name="forum_search_retry">Spróbuj ponownie</string>
+    <string name="forum_search_empty">Nie znaleziono pasujących tras.</string>
+    <string name="forum_recent_empty">Nie ma jeszcze tras na forum.</string>
+    <string name="forum_search_load_more">Załaduj więcej</string>
+    <string name="intro_skip">Pomiń</string>
+    <string name="intro_next">Dalej</string>
+    <string name="intro_save_failed">Nie udało się zapisać postępu. Spróbuj ponownie.</string>
+    <string name="intro_stops_title">Wybierz przystanki</string>
+    <string name="intro_stops_body">Wyszukaj miejsca, które chcesz odwiedzić, i dodaj je do wycieczki. Targ, muzeum i spacer nad rzeką mogą znaleźć się na jednej trasie.</string>
+    <string name="intro_routes_title">Zaplanuj trasę w swoim tempie</string>
+    <string name="intro_routes_body">Wybierz sposób podróżowania i określ, co Cię interesuje. Porównaj trasy prowadzące przez Twoje przystanki i otwórz jedną w Mapach Google.</string>
+    <string name="intro_forum_title">Znajdź pomysł na kolejną wycieczkę</string>
+    <string name="intro_forum_body">Przeglądaj na forum spacery udostępnione przez innych podróżników. Zobacz mapy i zdjęcia lub podziel się trasą, która Ci się spodobała.</string>
 </resources>

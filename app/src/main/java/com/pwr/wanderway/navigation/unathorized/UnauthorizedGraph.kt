@@ -34,7 +34,7 @@ fun UnauthorizedNavGraph(
     NavHost(
         navController = navController,
         route = Destination.UNAUTHORIZED_GROUP.route,
-        startDestination = Destination.WELCOME_SCREEN.route
+        startDestination = Destination.LOGIN_SCREEN.route
     ) {
         composable(Destination.WELCOME_SCREEN) {
             WelcomeScreen(

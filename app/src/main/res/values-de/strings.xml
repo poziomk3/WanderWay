@@ -150,8 +150,29 @@
     <string name="forum_addition_screen_post_content">Beitragsinhalt</string>
     <string name="forum_addition_screen_rating">Ihre Bewertung!</string>
     <string name="forum_post_screen_route_button">Route anzeigen!</string>
+    <string name="forum_post_poi_photo">Bild zu Stopp %1$d</string>
+    <string name="image_attributions">Bildnachweise</string>
     <string name="top_bar_forum_post">Beitragsdetails</string>
     <string name="themes_system">System</string>
 
+    <string name="forum_search_label">Routen im Forum suchen</string>
+    <string name="forum_search_button">Suchen</string>
+    <string name="forum_search_clear">Suche löschen</string>
+    <string name="forum_recent_routes">Neueste Routen</string>
+    <string name="forum_search_results">Suchergebnisse</string>
+    <string name="forum_search_failed">Die Suche im Forum ist fehlgeschlagen.</string>
+    <string name="forum_search_retry">Erneut versuchen</string>
+    <string name="forum_search_empty">Keine passenden Routen gefunden.</string>
+    <string name="forum_recent_empty">Noch keine Routen im Forum.</string>
+    <string name="forum_search_load_more">Mehr laden</string>
+    <string name="intro_skip">Überspringen</string>
+    <string name="intro_next">Weiter</string>
+    <string name="intro_save_failed">Dein Fortschritt konnte nicht gespeichert werden. Versuche es erneut.</string>
+    <string name="intro_stops_title">Wähle deine Stopps</string>
+    <string name="intro_stops_body">Suche nach Orten, die du besuchen möchtest, und füge sie deiner Reise hinzu. Ein Markt, ein Museum und ein Spaziergang am Fluss passen auf dieselbe Route.</string>
+    <string name="intro_routes_title">Plane in deinem Tempo</string>
+    <string name="intro_routes_body">Wähle, wie du unterwegs sein möchtest und was dich interessiert. Vergleiche Routenvorschläge für deine Stopps und öffne eine Route in Google Maps.</string>
+    <string name="intro_forum_title">Finde deinen nächsten Ausflug</string>
+    <string name="intro_forum_body">Entdecke im Forum Spaziergänge anderer Reisender. Schau dir Karten und Fotos an oder teile eine Route, die dir gefallen hat.</string>
 </resources>
 

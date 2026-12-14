@@ -151,8 +151,29 @@
     <string name="forum_addition_screen_post_content">Зміст допису</string>
     <string name="forum_addition_screen_rating">Ваш рейтинг!</string>
     <string name="forum_post_screen_route_button">Показати маршрут!</string>
+    <string name="forum_post_poi_photo">Зображення для зупинки %1$d</string>
+    <string name="image_attributions">автори зображень</string>
     <string name="top_bar_forum_post">Деталі допису</string>
     <string name="themes_system">Система</string>
 
 
+    <string name="forum_search_label">Пошук маршрутів на форумі</string>
+    <string name="forum_search_button">Шукати</string>
+    <string name="forum_search_clear">Очистити пошук</string>
+    <string name="forum_recent_routes">Останні маршрути</string>
+    <string name="forum_search_results">Результати пошуку</string>
+    <string name="forum_search_failed">Не вдалося виконати пошук на форумі.</string>
+    <string name="forum_search_retry">Спробувати ще раз</string>
+    <string name="forum_search_empty">Відповідних маршрутів не знайдено.</string>
+    <string name="forum_recent_empty">На форумі ще немає маршрутів.</string>
+    <string name="forum_search_load_more">Завантажити ще</string>
+    <string name="intro_skip">Пропустити</string>
+    <string name="intro_next">Далі</string>
+    <string name="intro_save_failed">Не вдалося зберегти прогрес. Спробуйте ще раз.</string>
+    <string name="intro_stops_title">Виберіть зупинки</string>
+    <string name="intro_stops_body">Знайдіть місця, які хочете відвідати, і додайте їх до подорожі. Ринок, музей і прогулянка вздовж річки можуть бути на одному маршруті.</string>
+    <string name="intro_routes_title">Плануйте у своєму темпі</string>
+    <string name="intro_routes_body">Виберіть спосіб пересування та свої інтереси. Порівняйте запропоновані маршрути через ваші зупинки й відкрийте один із них у Картах Google.</string>
+    <string name="intro_forum_title">Знайдіть ідею для наступної подорожі</string>
+    <string name="intro_forum_body">Переглядайте на форумі прогулянки інших мандрівників. Дивіться карти й фото або поділіться маршрутом, який вам сподобався.</string>
 </resources>

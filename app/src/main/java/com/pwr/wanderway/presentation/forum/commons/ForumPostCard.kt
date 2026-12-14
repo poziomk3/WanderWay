@@ -26,7 +26,6 @@ import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.pwr.wanderway.data.model.PoiImage
 import com.pwr.wanderway.data.model.api.forum.PublicPost
-import com.pwr.wanderway.presentation.routeCore.composable.GoogleMapsAttribution
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
@@ -66,12 +65,6 @@ fun ForumPostCard(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                photo?.attributions?.let { authors ->
-                    GoogleMapsAttribution(
-                        modifier = Modifier.align(Alignment.End),
-                        sources = authors
-                    )
-                }
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()

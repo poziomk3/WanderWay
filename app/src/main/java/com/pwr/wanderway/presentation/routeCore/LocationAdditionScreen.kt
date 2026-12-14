@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -106,12 +107,10 @@ fun LocationAdditionScreen(
         )
 
         val poi = selectedPoi
-        if (poi == null) {
-            Spacer(Modifier.weight(1f))
-        } else {
-            val photo by produceState<Pair<ImageBitmap, List<PlaceAttribution>>?>(null, poi.id) {
-                value = null
-                val image = routeViewModel.getPoiImage(poi.id) ?: return@produceState
+        val photo by key(poi?.id) {
+            produceState<Pair<ImageBitmap, List<PlaceAttribution>>?>(null) {
+                val poiId = poi?.id ?: return@produceState
+                val image = routeViewModel.getPoiImage(poiId) ?: return@produceState
                 if (image.isMapPreview) return@produceState
 
                 val bitmap = withContext(Dispatchers.Default) {
@@ -121,6 +120,10 @@ fun LocationAdditionScreen(
                     value = bitmap to image.attributions.orEmpty()
                 }
             }
+        }
+        if (poi == null) {
+            Spacer(Modifier.weight(1f))
+        } else {
             val selectedPosition = LatLng(poi.latitude, poi.longitude)
             val camera = rememberCameraPositionState {
                 position = CameraPosition.fromLatLngZoom(selectedPosition, 17f)
@@ -150,7 +153,6 @@ fun LocationAdditionScreen(
                     }
                 }
             }
-            photo?.let { (_, authors) -> GoogleMapsAttribution(sources = authors) }
         }
 
         WideButton(
@@ -164,5 +166,8 @@ fun LocationAdditionScreen(
             colorType = ButtonColor.PRIMARY,
             enabled = poi != null
         )
+        photo?.let { (_, authors) ->
+            GoogleMapsAttribution(modifier = Modifier.fillMaxWidth(), sources = authors)
+        }
     }
 }

@@ -19,7 +19,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -29,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.rememberAsyncImagePainter
 import com.pwr.wanderway.R
+import com.pwr.wanderway.data.model.PlaceAttribution
 import com.pwr.wanderway.data.model.api.forum.PublicPost
 import com.pwr.wanderway.network.ImgUrl
 import com.pwr.wanderway.network.RouteImageType
@@ -37,6 +40,7 @@ import com.pwr.wanderway.presentation.commons.Loader
 import com.pwr.wanderway.presentation.commons.WideButton
 import com.pwr.wanderway.presentation.forum.commons.PoiPhotoGallery
 import com.pwr.wanderway.presentation.forum.commons.StarRatingBar
+import com.pwr.wanderway.presentation.routeCore.composable.GoogleMapsAttribution
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
@@ -48,9 +52,11 @@ fun ForumPostScreen(
 ) {
 
     val isLoading by forumViewModel.isLoading.collectAsState()
-    val post by produceState<PublicPost?>(initialValue = null) {
+    val post by produceState<PublicPost?>(null, postId) {
+        value = null
         value = forumViewModel.getPost(postId)
     }
+    val photoCredits = remember(postId) { mutableStateMapOf<Int, List<PlaceAttribution>>() }
     if (isLoading) {
         Loader()
     } else if (post != null) {
@@ -124,7 +130,11 @@ fun ForumPostScreen(
             )
 
             if (!poiIds.isNullOrEmpty()) {
-                PoiPhotoGallery(poiIds, forumViewModel::getPoiImage)
+                PoiPhotoGallery(poiIds) { poiId ->
+                    forumViewModel.getPoiImage(poiId)?.also { image ->
+                        image.attributions?.let { photoCredits[poiId] = it }
+                    }
+                }
             }
 
             // Rating Section
@@ -136,6 +146,13 @@ fun ForumPostScreen(
                 onClick = { routeDisplayNav(routeId) },
                 colorType = ButtonColor.PRIMARY
             )
+
+            if (poiIds.orEmpty().any { photoCredits.containsKey(it) }) {
+                GoogleMapsAttribution(
+                    modifier = Modifier.fillMaxWidth(),
+                    sources = poiIds.orEmpty().flatMap { photoCredits[it].orEmpty() }
+                )
+            }
         }
     }
 }

@@ -138,4 +138,13 @@
     <string name="forum_search_empty">Nie znaleziono pasujących tras.</string>
     <string name="forum_recent_empty">Nie ma jeszcze tras na forum.</string>
     <string name="forum_search_load_more">Załaduj więcej</string>
+    <string name="intro_skip">Pomiń</string>
+    <string name="intro_next">Dalej</string>
+    <string name="intro_save_failed">Nie udało się zapisać postępu. Spróbuj ponownie.</string>
+    <string name="intro_stops_title">Wybierz przystanki</string>
+    <string name="intro_stops_body">Wyszukaj miejsca, które chcesz odwiedzić, i dodaj je do wycieczki. Targ, muzeum i spacer nad rzeką mogą znaleźć się na jednej trasie.</string>
+    <string name="intro_routes_title">Zaplanuj trasę w swoim tempie</string>
+    <string name="intro_routes_body">Wybierz sposób podróżowania i określ, co Cię interesuje. Porównaj trasy prowadzące przez Twoje przystanki i otwórz jedną w Mapach Google.</string>
+    <string name="intro_forum_title">Znajdź pomysł na kolejną wycieczkę</string>
+    <string name="intro_forum_body">Przeglądaj na forum spacery udostępnione przez innych podróżników. Zobacz mapy i zdjęcia lub podziel się trasą, która Ci się spodobała.</string>
 </resources>

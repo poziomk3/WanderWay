@@ -3,6 +3,7 @@ package com.pwr.wanderway.data.repository
 import com.pwr.wanderway.data.local.SettingsManager
 import com.pwr.wanderway.utils.themes.Theme
 import com.pwr.wanderway.utils.themes.mapThemeToColorScheme
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.runBlocking
@@ -14,6 +15,14 @@ class SettingsRepository @Inject constructor(
 ) {
     private val LANGUAGE = "language"
     private val THEME = "theme"
+    private val INTRO_COMPLETED = "intro_completed"
+
+    suspend fun hasCompletedIntro(): Boolean =
+        settingsManager.getSettingFlow(INTRO_COMPLETED).first() == "true"
+
+    suspend fun completeIntro() {
+        settingsManager.saveSetting(INTRO_COMPLETED, "true")
+    }
 
     suspend fun changeLanguage(language: Locale) {
         settingsManager.saveSetting(LANGUAGE, language.toLanguageTag())

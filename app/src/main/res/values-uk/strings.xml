@@ -167,4 +167,13 @@
     <string name="forum_search_empty">Відповідних маршрутів не знайдено.</string>
     <string name="forum_recent_empty">На форумі ще немає маршрутів.</string>
     <string name="forum_search_load_more">Завантажити ще</string>
+    <string name="intro_skip">Пропустити</string>
+    <string name="intro_next">Далі</string>
+    <string name="intro_save_failed">Не вдалося зберегти прогрес. Спробуйте ще раз.</string>
+    <string name="intro_stops_title">Виберіть зупинки</string>
+    <string name="intro_stops_body">Знайдіть місця, які хочете відвідати, і додайте їх до подорожі. Ринок, музей і прогулянка вздовж річки можуть бути на одному маршруті.</string>
+    <string name="intro_routes_title">Плануйте у своєму темпі</string>
+    <string name="intro_routes_body">Виберіть спосіб пересування та свої інтереси. Порівняйте запропоновані маршрути через ваші зупинки й відкрийте один із них у Картах Google.</string>
+    <string name="intro_forum_title">Знайдіть ідею для наступної подорожі</string>
+    <string name="intro_forum_body">Переглядайте на форумі прогулянки інших мандрівників. Дивіться карти й фото або поділіться маршрутом, який вам сподобався.</string>
 </resources>

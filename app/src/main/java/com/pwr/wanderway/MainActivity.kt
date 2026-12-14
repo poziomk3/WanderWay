@@ -34,11 +34,14 @@ class MainActivity : ComponentActivity() {
         val locale = settingsRepository.getCurrentLanguageBlocking()
         setLocale(this, locale)
         createNotificationChannel(this)
-        requestPermissionsOnLaunch()
         enableEdgeToEdge()
         setContent {
             AppTheme() {
-                RootNavigationGraph(navController = rememberNavController())
+                RootNavigationGraph(
+                    navController = rememberNavController(),
+                    settingsRepository = settingsRepository,
+                    onEnterAuthorizedArea = ::requestPermissionsOnLaunch
+                )
             }
         }
     }

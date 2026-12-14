@@ -185,4 +185,13 @@
     <string name="forum_search_empty">No matching routes.</string>
     <string name="forum_recent_empty">No forum routes yet.</string>
     <string name="forum_search_load_more">Load more</string>
+    <string name="intro_skip">Skip</string>
+    <string name="intro_next">Next</string>
+    <string name="intro_save_failed">Could not save your progress. Try again.</string>
+    <string name="intro_stops_title">Pick your stops</string>
+    <string name="intro_stops_body">Search for places you want to visit and add them to your trip. A market, a museum and a riverside walk can all go on the same route.</string>
+    <string name="intro_routes_title">Plan around your pace</string>
+    <string name="intro_routes_body">Choose how you want to travel and what interests you. Compare suggested routes through your stops and open one in Google Maps.</string>
+    <string name="intro_forum_title">Find your next trip</string>
+    <string name="intro_forum_body">Browse the forum for walks shared by other travelers. Check the maps and photos, or share a route you enjoyed.</string>
 </resources>
